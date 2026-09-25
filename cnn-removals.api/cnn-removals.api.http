@@ -1,0 +1,6 @@
+@cnn_removals.api_HostAddress = http://localhost:5160
+
+GET {{cnn_removals.api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
