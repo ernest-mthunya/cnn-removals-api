@@ -1,5 +1,6 @@
 using cnn_removals.api.Models;
-using cnn_removals.api.Services;
+using CnnRemovals.Application.Services;
+
 
 namespace cnn_removals.api.Extensions;
 

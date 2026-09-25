@@ -1,4 +1,4 @@
-using cnn_removals.api.Services;
+using CnnRemovals.Application.Services;
 using Microsoft.Extensions.Configuration;
 
 namespace cnn_removals.api.Extensions;
