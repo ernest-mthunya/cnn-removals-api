@@ -10,7 +10,7 @@ public static class EndpointExtensions
         // Registration endpoint
         app.MapPost("/api/registration/register", async (IRegistrationService service, UserRegistrationRequest request) =>
         {
-            var user = await service.RegisterAsync(request.FirstName, request.LastName, request.MobileNumber, request.Province, request.City);
+            var user = await service.RegisterAsync(request.FirstName, request.LastName, request.Username, request.Password, request.MobileNumber, request.Province, request.City);
             return Results.Created($"/api/users/{user.Id}", user);
         })
         .WithName("RegisterUser")

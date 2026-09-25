@@ -162,3 +162,7 @@ FodyWeavers.xsd
 
 # Generated files
 [Gg]enerated/
+
+# Application settings with secrets (NEVER commit with credentials)
+# Use appsettings.Development.local.json for local overrides
+appsettings.*.json

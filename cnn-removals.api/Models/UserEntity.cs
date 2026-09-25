@@ -8,6 +8,10 @@ public class UserEntity
 
     public string LastName { get; set; } = null!;
 
+    public string Username { get; set; } = null!;
+
+    public string Password { get; set; } = null!;
+
     public string MobileNumber { get; set; } = null!;
 
     public string Province { get; set; } = "Western Cape";
