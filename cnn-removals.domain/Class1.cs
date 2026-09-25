@@ -1,4 +1,4 @@
-﻿namespace cnnRemovals.Tests
+﻿namespace cnn_removals.domain
 {
     public class Class1
     {

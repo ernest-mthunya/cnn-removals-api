@@ -1,4 +1,7 @@
 <Solution>
-  <Project Path="../CnnRemoves.Tests/CnnRemoves.Tests.csproj" />
+  <Project Path="../cnn-removals.application/cnn-removals.application.csproj" Id="bf6d5341-6ca6-408a-ace5-1effa4d2a961" />
+  <Project Path="../cnn-removals.domain/cnn-removals.domain.csproj" Id="9c58eec3-880a-4650-9bb1-4356f34ebcd4" />
+  <Project Path="../cnn-removals.infrastucture/cnn-removals.infrastucture.csproj" Id="bb61997c-313e-47d3-858a-c8eafb9da35e" />
+  <Project Path="../cnn-removals.tests/cnn-removals.tests.csproj" Id="1787624d-1a20-442e-8154-f4dfa9908b7e" />
   <Project Path="cnn-removals.api.csproj" />
 </Solution>
