@@ -1,5 +1,6 @@
-using cnn_removals.api.Models;
-using CnnRemovals.Application.Services;
+using Microsoft.AspNetCore.Mvc;
+using cnn_removals.application.Interface;
+using cnn_removals.application.Models;
 
 
 namespace cnn_removals.api.Extensions;
@@ -8,23 +9,23 @@ public static class EndpointExtensions
 {
     public static WebApplication MapApplicationEndpoints(this WebApplication app)
     {
-        // Registration endpoint
-        app.MapPost("/api/registration/register", async (IRegistrationService service, UserRegistrationRequest request) =>
+        app.MapPost("/api/registration/register", async (
+           [FromServices] IRegistrationService service,
+           [FromBody] UserRequest request) =>
         {
-            var user = await service.RegisterAsync(request.FirstName, request.LastName, request.Username, request.Password, request.MobileNumber, request.Province, request.City);
-            return Results.Created($"/api/users/{user.Id}", user);
-        })
-        .WithName("RegisterUser")
-        .WithOpenApi();
+            var user = await service.RegisterAsync(request);
 
-        // Quote endpoint
-        app.MapPost("/api/quotes/create-order", async (IQuoteService service, OrderRequest request) =>
+            return Results.Created($"/api/users/{user.Id}", user);
+        });
+
+        app.MapPost("/api/quotes/create-order", async (
+            [FromServices] IQuoteService service,
+           [FromBody] OrderRequest request) =>
         {
-            var order = await service.CreateOrderAsync(request.UserId, request.Description, request.ItemType, request.QuotedPrice);
+            var order = await service.CreateOrderAsync(request);
+
             return Results.Created($"/api/orders/{order.Id}", order);
-        })
-        .WithName("CreateOrder")
-        .WithOpenApi();
+        });
 
         return app;
     }

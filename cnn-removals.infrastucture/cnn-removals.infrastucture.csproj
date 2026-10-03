@@ -7,4 +7,14 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore" Version="10.0.4" />
+    <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="10.0.3" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\cnn-removals.application\cnn-removals.application.csproj" />
+    <ProjectReference Include="..\cnn-removals.domain\cnn-removals.domain.csproj" />
+  </ItemGroup>
+
 </Project>

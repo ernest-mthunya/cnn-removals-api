@@ -1,0 +1,27 @@
+﻿using cnn_removals.application.Interface;
+using cnn_removals.application.Services;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Internal;
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
+using System;
+using System.Collections.Generic;
+using System.Text;
+
+namespace cnn_removals.infrastucture
+{
+    public static class DependencyInjectionExtensions
+    {
+        public static IServiceCollection AddInfrastructure(this IServiceCollection services, IConfiguration configuration)
+        {
+            var connectionString = configuration.GetConnectionString("DefaultConnection");
+
+            services.AddDbContext<ApplicationDbContext>(options =>
+                options.UseNpgsql(connectionString));
+            services.AddScoped<IRegistrationService, RegistrationService>();
+            services.AddScoped<IQuoteService, QuoteService>();
+
+            return services;
+        }
+    }
+}
