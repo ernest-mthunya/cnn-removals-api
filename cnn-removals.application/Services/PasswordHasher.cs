@@ -4,7 +4,7 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace cnn_removals.infrastucture.Services
+namespace cnn_removals.application.Services
 {
     public class PasswordHasher : IPasswordHasher
     {

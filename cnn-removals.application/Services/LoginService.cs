@@ -9,7 +9,7 @@ using System.Security.Claims;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace cnn_removals.infrastucture.Services
+namespace cnn_removals.application.Services
 {
     public class LoginService : ILoginService
     {

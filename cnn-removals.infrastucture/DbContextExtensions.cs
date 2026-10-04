@@ -1,7 +1,6 @@
 ﻿using cnn_removals.application.Interface;
 using cnn_removals.application.Services;
 using cnn_removals.infrastucture.Repository;
-using cnn_removals.infrastucture.Services;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Internal;
 using Microsoft.Extensions.Configuration;
