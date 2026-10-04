@@ -9,5 +9,8 @@ namespace cnn_removals.application.Interface
     {
         Task AddAsync(T entity);
         Task SaveChangesAsync();
+        Task<List<T>> GetAllAsync();
+        Task<T> GetByIdAsync(object id);
     }
 }
+

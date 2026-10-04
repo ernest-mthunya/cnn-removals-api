@@ -1,6 +1,7 @@
 ﻿using cnn_removals.application.Interface;
 using cnn_removals.application.Services;
 using cnn_removals.infrastucture.Repository;
+using cnn_removals.infrastucture.Services;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Internal;
 using Microsoft.Extensions.Configuration;
@@ -20,9 +21,15 @@ namespace cnn_removals.infrastucture
             services.AddDbContext<ApplicationDbContext>(options =>
                 options.UseNpgsql(connectionString));
 
+            // Repository & Unit of Work
             services.AddScoped<IUnitOfWork, UnitOfWork>();
+
+            // Services
+            services.AddScoped<IPasswordHasher, PasswordHasher>();
             services.AddScoped<IRegistrationService, RegistrationService>();
+            services.AddScoped<ILoginService, LoginService>();
             services.AddScoped<IQuoteService, QuoteService>();
+            services.AddScoped<IOrderService, QuoteService>();
 
             return services;
         }
