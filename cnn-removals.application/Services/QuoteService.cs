@@ -10,7 +10,14 @@ namespace cnn_removals.application.Services
 {
     public class QuoteService : IQuoteService
     {
-        public Task<OrderEntity> CreateOrderAsync(OrderRequest request)
+        private readonly IUnitOfWork _unitOfWork;
+
+        public QuoteService(IUnitOfWork unitOfWork)
+        {
+            _unitOfWork = unitOfWork;
+        }
+
+        public async Task<OrderEntity> CreateOrderAsync(OrderRequest request)
         {
             var order = new OrderEntity
             {
@@ -18,9 +25,14 @@ namespace cnn_removals.application.Services
                 Description = request.Description,
                 PickupLocation = request.PickupLocation,
                 DeliveryLocation = request.DeliveryLocation,
-                Status = OrderStatus.Pending
+                Status = OrderStatus.Pending,
+                CreatedAt = DateTime.UtcNow
             };
-            return Task.FromResult(order);
+
+            await _unitOfWork.Orders.AddAsync(order);
+            await _unitOfWork.SaveChangesAsync();
+
+            return order;
         }
     }
 }

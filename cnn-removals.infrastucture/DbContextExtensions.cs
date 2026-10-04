@@ -1,5 +1,6 @@
 ﻿using cnn_removals.application.Interface;
 using cnn_removals.application.Services;
+using cnn_removals.infrastucture.Repository;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Internal;
 using Microsoft.Extensions.Configuration;
@@ -18,6 +19,8 @@ namespace cnn_removals.infrastucture
 
             services.AddDbContext<ApplicationDbContext>(options =>
                 options.UseNpgsql(connectionString));
+
+            services.AddScoped<IUnitOfWork, UnitOfWork>();
             services.AddScoped<IRegistrationService, RegistrationService>();
             services.AddScoped<IQuoteService, QuoteService>();
 

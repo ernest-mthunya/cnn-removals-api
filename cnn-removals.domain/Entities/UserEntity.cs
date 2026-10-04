@@ -23,5 +23,8 @@ namespace cnn_removals.domain.Entities
         public string City { get; set; } = "Cape Town";
 
         public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
+
+        // Navigation property
+        public ICollection<OrderEntity> Orders { get; set; } = new List<OrderEntity>();
     }
 }

@@ -9,7 +9,14 @@ namespace cnn_removals.application.Services
 {
     public class RegistrationService : IRegistrationService
     {
-        public Task<UserEntity> RegisterAsync(UserRequest request)
+        private readonly IUnitOfWork _unitOfWork;
+
+        public RegistrationService(IUnitOfWork unitOfWork)
+        {
+            _unitOfWork = unitOfWork;
+        }
+
+        public async Task<UserEntity> RegisterAsync(UserRequest request)
         {
             var userEntity = new UserEntity
             {
@@ -23,7 +30,10 @@ namespace cnn_removals.application.Services
                 Username = request.Username
             };
 
-            return Task.FromResult(userEntity);
+            await _unitOfWork.Users.AddAsync(userEntity);
+            await _unitOfWork.SaveChangesAsync();
+
+            return userEntity;
         }
     }
 }

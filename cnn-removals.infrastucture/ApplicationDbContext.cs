@@ -45,6 +45,12 @@ namespace cnn_removals.infrastucture
                 entity.Property(e => e.DeliveryLocation).IsRequired().HasMaxLength(100);
                 entity.Property(e => e.Status).HasConversion<int>();
                 entity.Property(e => e.CreatedAt).HasDefaultValueSql("NOW()");
+
+                // Configure relationship
+                entity.HasOne(e => e.User)
+                    .WithMany(u => u.Orders)
+                    .HasForeignKey(e => e.UserId)
+                    .OnDelete(DeleteBehavior.Cascade);
             });
         }
     }

@@ -22,5 +22,8 @@ namespace cnn_removals.domain.Entities
         public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
 
         public DateTime? UpdatedAt { get; set; }
+
+        // Navigation property
+        public UserEntity User { get; set; } = null!;
     }
 }
